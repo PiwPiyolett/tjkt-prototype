@@ -1,0 +1,150 @@
+/* Animasi semua halaman. Dipasangkan dengan js/gerak.js; tiap animasi hanya jalan kalau elemennya ada di halaman.
+   Keadaan awal animasi hanya berlaku di bawah kelas .gerak, yang ditambahkan gerak.js. Tanpa JavaScript, atau saat
+   pengguna memilih "kurangi gerak", kelas itu tidak ada dan semua isi langsung tampil diam. */
+
+/* ---------- Tulisan berjalan ---------- */
+.berjalan { overflow: hidden; padding: 0 0 clamp(2.5rem, 1.5rem + 4vw, 5rem); white-space: nowrap; user-select: none; }
+.berjalan__isi { display: flex; width: max-content; will-change: transform; }
+.berjalan__kelompok { display: flex; flex: none; align-items: center; color: var(--tinta); font-size: clamp(3.25rem, 1.5rem + 7.5vw, 8.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -.05em; }
+.berjalan__kelompok span:nth-of-type(even) { color: var(--merah); }
+.berjalan__kelompok svg { flex: none; width: .62em; height: .62em; margin-inline: .32em; color: var(--merah); }
+.berjalan__kelompok span:nth-of-type(even) + svg { color: var(--tinta); }
+
+/* ---------- Garis jaringan di atas angka jurusan ---------- */
+.jaringan { display: none; }
+@media (min-width: 900px) {
+  .jaringan { position: relative; display: block; height: 14px; margin-top: clamp(40px, 5vw, 72px); }
+  .jaringan + .angka-besar { padding-top: 28px; }
+  .jaringan__garis { position: absolute; top: 6px; right: 0; left: 0; height: 2px; background: #F3B9BC; transform-origin: left; }
+  .jaringan__simpul { position: absolute; top: 0; width: 14px; height: 14px; border: 3px solid var(--merah); border-radius: 50%; background: #fff; }
+  .jaringan__sinyal { position: absolute; top: 5px; left: 0; width: 72px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--merah)); opacity: 0; }
+  .gerak .jaringan__garis { scale: 0 1; transition: scale 1.4s cubic-bezier(.3, .7, .2, 1); }
+  .gerak .jaringan__simpul { scale: 0; transition: scale .5s cubic-bezier(.3, 1.6, .5, 1) calc(var(--urut) * .3s + .1s); }
+  .gerak .jaringan.menyala .jaringan__garis,
+  .gerak .jaringan.menyala .jaringan__simpul { scale: 1; }
+}
+
+/* ---------- Sinyal di kabel (Kenapa memilih TJKT) ----------
+   Jalurnya dihitung gerak.js dari posisi ikon, jadi tetap pas kalau teks atau jumlah poin berubah. */
+#keunggulan { position: relative; }
+#keunggulan > .wadah { position: relative; z-index: 1; }
+.kabel { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.kabel path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.kabel__jalur { stroke: #F1F2F4; }
+.kabel__terisi { stroke: var(--merah); }
+.kabel__cahaya { fill: #fff; stroke: var(--merah); stroke-width: 4; }
+.kabel__sinar { fill: var(--merah); opacity: .18; }
+.kabel__paket { fill: #fff; stroke: var(--merah-tua); stroke-width: 2; }
+.gerak .alasan__daftar .ubin { filter: grayscale(1) brightness(1.25) contrast(.6); transition: filter .45s ease, scale .5s cubic-bezier(.3, 1.8, .5, 1); }
+.gerak .alasan__daftar li.menyala .ubin { filter: none; animation: ikon-menyala .6s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes ikon-menyala { 0% { scale: 1; } 40% { scale: 1.18; } 100% { scale: 1; } }
+
+/* ---------- Foto: tirai saat pertama terlihat ---------- */
+.gerak [data-tirai] { clip-path: inset(0 0 100% 0 round var(--sudut, 22px)); transition: clip-path 1.1s cubic-bezier(.65, 0, .15, 1) var(--tunda-tirai, 0s); }
+.gerak [data-tirai="samping"] { clip-path: inset(0 100% 0 0 round var(--sudut, 22px)); }
+.gerak [data-tirai].terbuka { clip-path: inset(0 0 0 0 round var(--sudut, 22px)); }
+.cerita__poster [data-tirai], .alasan__foto[data-tirai], .ketua [data-tirai] { --sudut: 28px; }
+.kabar__lain [data-tirai] { --sudut: 16px; }
+/* Poster sudah memakai tirai, jadi efek memudar dari gaya.css dimatikan supaya tidak dobel. */
+.gerak .cerita__poster[data-muncul] { opacity: 1; translate: none; }
+
+/* ---------- Foto: kedalaman ----------
+   Foto di dalam bingkai dibuat sedikit lebih tinggi dari bingkainya, lalu digeser gerak.js mengikuti guliran. */
+/* Bingkainya wajib memotong, supaya kelebihan foto tidak menutupi bagian di atas dan bawahnya. */
+.gerak :is(.panel, .rincian__foto) { overflow: hidden; }
+.gerak .panel > img,
+.gerak .rincian__foto img { inset: -9% 0; height: 118%; will-change: translate; }
+.gerak .alasan__foto { overflow: hidden; border-radius: 28px; }
+.gerak .alasan__foto img { border-radius: 0; will-change: translate, scale; scale: 1.14; }
+
+/* ---------- Kepala halaman: judul naik kata demi kata, foto mundur pelan ---------- */
+.kata { display: inline-block; overflow: hidden; margin-bottom: -.16em; padding-bottom: .16em; vertical-align: top; }
+.kata > span { display: inline-block; animation: kata-naik .8s cubic-bezier(.2, .8, .2, 1) calc(var(--urut) * .07s + .1s) backwards; }
+@keyframes kata-naik { from { transform: translateY(115%); } }
+.gerak .kepala-halaman__foto { will-change: translate; animation: foto-mundur 1.6s cubic-bezier(.2, .7, .2, 1); }
+@keyframes foto-mundur { from { scale: 1.09; } }
+
+/* ---------- Penutup: potongan siluet logo menyatu ----------
+   gerak.js memasang <svg class="siluet"> berisi lima potongan sebagai pengganti gambar di .gabung::before. */
+.gerak .gabung--siluet::before { content: none; }
+.siluet { position: absolute; top: 50%; right: var(--siluet-kanan); z-index: -1; width: var(--siluet); height: auto; overflow: visible; translate: 0 -50%; fill: #fff; opacity: .13; }
+.siluet use { opacity: 0; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--putar, 0deg)); transform-box: fill-box; transform-origin: center; transition: transform 1.2s cubic-bezier(.2, .9, .25, 1) var(--jeda, 0s), opacity .5s ease var(--jeda, 0s); }
+.siluet use:nth-child(1) { --x: -130px; --y: -150px; --putar: -28deg; --jeda: .45s; }
+.siluet use:nth-child(2) { --x: 130px; --y: -150px; --putar: 28deg; --jeda: .55s; }
+.siluet use:nth-child(3) { --x: -190px; --y: 60px; --putar: -14deg; }
+.siluet use:nth-child(4) { --x: 190px; --y: -20px; --putar: 24deg; --jeda: .15s; }
+.siluet use:nth-child(5) { --x: 120px; --y: 190px; --putar: -18deg; --jeda: .25s; }
+.siluet.menyatu use { opacity: 1; transform: none; }
+@media (max-width: 699px) { .siluet { top: 28px; translate: none; opacity: .1; } }
+
+/* ---------- Profil: kalimat visi menyala kata demi kata ---------- */
+.visi__kata { opacity: .2; transition: opacity .45s ease; }
+.visi__kata.menyala { opacity: 1; }
+
+/* ---------- Daftar yang disaring: kartu yang hilang memudar di tempatnya ---------- */
+.sisa-saring { position: fixed !important; z-index: 1; margin: 0 !important; pointer-events: none; }
+
+/* ---------- Portofolio: lingkaran yang mengikuti kursor ---------- */
+.kursor-karya { position: fixed; top: -56px; left: -56px; z-index: 40; display: grid; place-items: center; width: 112px; height: 112px; border-radius: 50%; background: var(--merah); color: #fff; font-size: .9375rem; font-weight: 800; line-height: 1.15; text-align: center; pointer-events: none; opacity: 0; scale: .3; transition: opacity .2s ease, scale .35s cubic-bezier(.3, 1.5, .5, 1); }
+.kursor-karya.tampil { opacity: 1; scale: 1; }
+
+/* ---------- Berita dan detail karya: garis sinyal kemajuan membaca ---------- */
+.baca { position: absolute; right: 0; bottom: -3px; left: 0; height: 3px; pointer-events: none; }
+.baca__garis { display: block; height: 100%; background: var(--merah); transform: scaleX(0); transform-origin: left; }
+.baca__titik { position: absolute; top: -4px; left: -6px; width: 11px; height: 11px; border: 3px solid var(--merah); border-radius: 50%; background: #fff; opacity: 0; transition: opacity .3s; }
+.baca__titik.tampil { opacity: 1; }
+
+/* ---------- Detail karya: langkah tersambung kabel ---------- */
+.gerak .langkah li::before { transition: background-color .35s ease, scale .45s cubic-bezier(.3, 1.8, .5, 1); }
+.gerak .langkah li:not(.menyala)::before { background-color: #9AA1AC; scale: .86; }
+.gerak .langkah li:not(:last-child)::after { content: ""; position: absolute; top: 31px; bottom: -13px; left: 14.5px; width: 3px; background: linear-gradient(var(--merah-tua), var(--merah-tua)) top / 100% 0 no-repeat #E7E9ED; transition: background-size .5s ease .15s; }
+.gerak .langkah li.menyala:not(:last-child)::after { background-size: 100% 100%; }
+
+/* ---------- Pindah halaman ----------
+   Pita merah miring menyapu layar: halaman lama tersingkir, halaman baru masuk di belakangnya. Merahnya adalah latar
+   ::view-transition yang terlihat di sela kedua halaman. Ke menu di sebelah kiri, arahnya berbalik (html.mundur, gerak.js).
+   Browser tanpa dukungan View Transitions berpindah halaman seperti biasa. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .kepala { view-transition-name: kepala; }
+  .menu-pil { view-transition-name: menu-pil; }
+}
+::view-transition { background: var(--merah); }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: .62s cubic-bezier(.7, 0, .2, 1) both; }
+::view-transition-old(root) { animation-name: halaman-pergi; }
+::view-transition-new(root) { animation-name: halaman-datang; animation-delay: .09s; }
+html.mundur::view-transition-old(root) { animation-name: halaman-pergi-mundur; }
+html.mundur::view-transition-new(root) { animation-name: halaman-datang-mundur; }
+@keyframes halaman-pergi { from { clip-path: polygon(0 0, 114% 0, 114% 100%, -14% 100%); } to { clip-path: polygon(114% 0, 114% 0, 114% 100%, 100% 100%); } }
+@keyframes halaman-datang { from { clip-path: polygon(-14% 0, 0 0, -14% 100%, -14% 100%); } to { clip-path: polygon(-14% 0, 114% 0, 100% 100%, -14% 100%); } }
+@keyframes halaman-pergi-mundur { from { clip-path: polygon(-14% 0, 100% 0, 114% 100%, -14% 100%); } to { clip-path: polygon(-14% 0, -14% 0, 0 100%, -14% 100%); } }
+@keyframes halaman-datang-mundur { from { clip-path: polygon(100% 0, 114% 0, 114% 100%, 114% 100%); } to { clip-path: polygon(-14% 0, 114% 0, 114% 100%, 0 100%); } }
+::view-transition-group(kepala) { animation-duration: .4s; }
+/* Penanda menu ikut meluncur ke menu tujuan. multiply membuat tulisan menu di bawahnya tetap terbaca. */
+::view-transition-group(menu-pil) { mix-blend-mode: multiply; animation-duration: .5s; animation-timing-function: cubic-bezier(.3, 1.2, .4, 1); }
+/* Isi kepala halaman menunggu sapuan lewat dulu. */
+.pindah .kata > span { animation-delay: calc(var(--urut) * .07s + .42s); }
+
+/* ---------- Menu atas ---------- */
+.menu-pil { display: none; }
+@media (min-width: 1280px) {
+  .gerak .nav { position: relative; isolation: isolate; }
+  .gerak .menu-pil { position: absolute; top: 0; left: 0; z-index: -1; display: block; border-radius: 999px; background: var(--merah-muda); opacity: 0; transition: translate .42s cubic-bezier(.3, 1.35, .45, 1), width .42s cubic-bezier(.3, 1.35, .45, 1), opacity .2s; }
+  .gerak .menu-pil.tampil { opacity: 1; }
+  .gerak .menu-pil.langsung { transition: none; }
+  .gerak .nav__daftar a, .gerak .nav__daftar a:hover, .gerak .nav__daftar a[aria-current] { background: none; }
+  .gerak .nav__vokara .material-symbols-rounded { transition: translate .3s cubic-bezier(.3, 1.8, .5, 1); }
+  .gerak .nav__vokara:hover .material-symbols-rounded { translate: 2px -2px; }
+}
+/* Tombol daftar terisi dari kiri dengan tepi miring, senada dengan sapuan pindah halaman. */
+.gerak .nav__daftar-tombol { position: relative; isolation: isolate; overflow: hidden; }
+.gerak .nav__daftar-tombol::before { content: ""; position: absolute; inset: -2px -20%; z-index: -1; background: var(--tinta); transform: translateX(-105%) skewX(-18deg); transition: transform .45s cubic-bezier(.6, 0, .2, 1); }
+.gerak .nav__daftar-tombol:is(:hover, :focus-visible)::before { transform: skewX(-18deg); }
+/* Menu HP: panel terbuka ke bawah dan isinya masuk bergantian. */
+@media (max-width: 1279px) {
+  .gerak .nav[data-buka] { animation: menu-buka .38s cubic-bezier(.2, .8, .2, 1); }
+  .gerak .nav[data-buka] :is(li, .nav__daftar-tombol) { animation: menu-masuk .42s cubic-bezier(.2, .8, .2, 1) calc(var(--urut, 0) * .045s + .06s) backwards; }
+}
+@keyframes menu-buka { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -60px 0); } }
+@keyframes menu-masuk { from { opacity: 0; transform: translateX(-22px); } }

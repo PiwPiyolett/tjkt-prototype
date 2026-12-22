@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 47" width="48" height="47">
+  <!-- Tepi lurusnya dipaskan ke kisi 48 x 47 piksel supaya tajam di header; tampilkan pada ukuran itu.
+       Logo Telkom Schools tanpa latar, untuk latar terang. Bidang kiri buku dan bagian atas huruf S sedikit masuk ke balik bidang sebelahnya supaya sambungannya rapat. -->
+  <path fill="#E4262C" d="M0 0C3.8 1 8.2 1 11.24 1C16.66 1 19.76 1.61 24 4.75L24.33 4.9V19.36L24 20C20.14 15.75 15.89 15 10.86 15C6.73 15 3.8 15.07 0 14Z"/>
+  <path fill="#B72024" d="M24 4.75C27.91 1.61 31.68 1 36.97 1C41.5 1 44.53 0.78 48 0V14C43.77 15.14 41.5 15 36.59 15C31.68 15 27.53 16.15 24 20Z"/>
+  <path fill="#616262" d="M8.05 19C15.89 18.46 22 22.91 22 28.34V46H9V21.79Q9 20.67 8.05 19Z"/>
+  <path fill="#616262" d="M27.98 23.13C30.02 20.52 33.57 18.59 37.73 18.59C43.77 18.59 48 22.53 48 27.15V27.75C47.02 29.61 45.58 31.17 43.69 32.14L43.54 31.92C41.5 30.36 38.86 29.61 35.08 29.01C31.68 27.97 28.66 25.89 27.98 23.13Z"/>
+  <path fill="#888988" d="M27 29.09C29.42 31.62 33.19 33.41 37.73 33.41C43.01 33.41 46.41 30.5 48 27.15V42.95C46.41 45.26 42.64 47 37.73 47C33.19 47 29.42 45.78 27 43.99Z"/>
+</svg>

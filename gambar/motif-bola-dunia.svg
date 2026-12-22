@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="pudar" cx="600" cy="0" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
+    </radialGradient>
+    <mask id="m"><rect width="600" height="600" fill="url(#pudar)"/></mask>
+  </defs>
+  <g mask="url(#m)">
+    <g transform="rotate(-18 368 236)">
+      <circle cx="368" cy="236" r="172" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+      <ellipse cx="368" cy="236" rx="86" ry="172" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+      <ellipse cx="368" cy="236" rx="148.96" ry="172" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+      <path d="M368 64V408" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+      <ellipse cx="368" cy="236" rx="172" ry="34.4" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+      <ellipse cx="368" cy="137.34" rx="140.89" ry="28.18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+      <ellipse cx="368" cy="334.66" rx="140.89" ry="28.18" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+      <ellipse cx="368" cy="80.12" rx="72.69" ry="14.54" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+      <ellipse cx="368" cy="391.88" rx="72.69" ry="14.54" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+      <circle cx="282" cy="265.79" r="5" fill="#000"/>
+      <circle cx="515.92" cy="218.46" r="5" fill="#000"/>
+      <circle cx="283.38" cy="159.89" r="5" fill="#000"/>
+      <circle cx="419.6" cy="361.43" r="5" fill="#000"/>
+      <path d="M212.12 163.31Q285.62 -17.55 454 87.04" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+      <circle cx="212.12" cy="163.31" r="6" fill="#000"/>
+      <circle cx="454" cy="87.04" r="6" fill="#000"/>
+    </g>
+  </g>
+</svg>

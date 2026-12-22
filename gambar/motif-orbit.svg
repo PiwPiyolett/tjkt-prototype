@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="pudar" cx="600" cy="0" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
+    </radialGradient>
+    <mask id="m"><rect width="600" height="600" fill="url(#pudar)"/></mask>
+  </defs>
+  <g mask="url(#m)">
+    <circle cx="372" cy="236" r="54" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="372" cy="236" r="104" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+    <circle cx="372" cy="236" r="158" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <circle cx="372" cy="236" r="206" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <ellipse cx="372" cy="236" rx="232" ry="72" transform="rotate(-28 372 236)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <circle cx="372" cy="236" r="16" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="372" cy="236" r="6" fill="#000"/>
+    <circle cx="451.67" cy="169.15" r="6" fill="#000"/>
+    <circle cx="223.53" cy="181.96" r="10" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <circle cx="223.53" cy="181.96" r="4" fill="#000"/>
+    <circle cx="475" cy="414.4" r="5" fill="#000"/>
+    <circle cx="318.68" cy="37.02" r="5" fill="#000"/>
+    <circle cx="576.05" cy="155.39" r="7" fill="#000"/>
+  </g>
+</svg>

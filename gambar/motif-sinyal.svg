@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="pudar" cx="600" cy="0" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
+    </radialGradient>
+    <mask id="m"><rect width="600" height="600" fill="url(#pudar)"/></mask>
+  </defs>
+  <g mask="url(#m)">
+    <path d="M533.56 133.96A70 70 0 0 1 466.04 66.44" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <path d="M520.83 195.13A132 132 0 0 1 404.01 65.38" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+    <path d="M525.17 257.7A194 194 0 0 1 343.53 88.31" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M488.03 315.47A256 256 0 0 1 280.31 76.51" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <path d="M506.07 380.59A318 318 0 0 1 224.27 126.86" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+    <path d="M456.99 435.7A380 380 0 0 1 159.7 116.89" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M477.54 502.12A442 442 0 0 1 110.28 182.86" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <path d="M395.39 547.99A504 504 0 0 1 39.97 153.25" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+    <circle cx="421.68" cy="130" r="5" fill="#000"/>
+    <circle cx="431.88" cy="297.87" r="5" fill="#000"/>
+    <circle cx="298.64" cy="159.9" r="5" fill="#000"/>
+    <circle cx="272.03" cy="337.35" r="5" fill="#000"/>
+    <circle cx="120.66" cy="215.17" r="5" fill="#000"/>
+    <circle cx="347.2" cy="531.3" r="5" fill="#000"/>
+    <circle cx="536" cy="64" r="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="536" cy="64" r="5" fill="#000"/>
+  </g>
+</svg>

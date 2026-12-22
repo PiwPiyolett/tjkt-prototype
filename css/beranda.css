@@ -1,0 +1,116 @@
+/* Beranda saja. Dimuat setelah gaya.css: header, judul, angka, pita pendaftaran, dan footer diatur di gaya.css,
+   file ini berisi hero foto penuh dan bagian-bagian khusus beranda. */
+
+.beranda { overflow-x: clip; }
+
+/* ---------- Hero: foto penuh ----------
+   Hero ditambah header (--kepala-total) pas setinggi layar, supaya tombol terlihat tanpa menggulir.
+   Gelap hanya di belakang teks, jadi bagian atas foto tetap cerah. Markup dan JS slider sama dengan gaya.css. */
+.beranda .hero {
+  --kepala-total: 124px;
+  --tinggi-min: 560px;
+  height: clamp(var(--tinggi-min), calc(100vh - var(--kepala-total)), 940px);
+  height: clamp(var(--tinggi-min), calc(100svh - var(--kepala-total)), 940px);
+}
+.beranda .slide { align-items: flex-end; }
+.beranda .slide__media::after { background: linear-gradient(0deg, rgba(12, 12, 15, .94) 0%, rgba(12, 12, 15, .82) 34%, rgba(12, 12, 15, .3) 62%, transparent 82%); }
+.beranda .slide__isi { padding: 0 0 72px; }
+.beranda .slide__judul { max-width: 17ch; margin-top: 0; font-size: clamp(2.3rem, min(1.1rem + 5.2vw, 11.5vh), 6rem); line-height: .98; letter-spacing: -.045em; }
+.beranda .slide__teks { max-width: 34rem; }
+.beranda .hero__kontrol { position: static; }
+.beranda .hero__titik { position: absolute; bottom: 24px; left: 50%; z-index: 2; translate: -50% 0; }
+.beranda .hero__panah { position: absolute; top: 14%; z-index: 2; width: 50px; height: 50px; translate: 0 -50%; border: 0; background: #fff; color: var(--merah-tua); box-shadow: var(--bayang); }
+.beranda .hero__panah:hover { background: var(--merah); color: #fff; }
+.beranda .hero__panah--kiri { left: 16px; }
+.beranda .hero__panah--kanan { right: 16px; }
+@media (min-width: 900px) {
+  .beranda .hero { --tinggi-min: 520px; }
+  .beranda .hero__panah--kiri { left: 28px; }
+  .beranda .hero__panah--kanan { right: 28px; }
+}
+@media (min-width: 1200px) {
+  .beranda .slide__isi { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 64px; align-items: end; }
+  .beranda .slide__judul { grid-column: 1 / -1; }
+  .beranda .hero__panah { top: 24%; }
+}
+
+.beranda #tentang { padding-block: clamp(1rem, 2vw, 2rem) clamp(4rem, 2.75rem + 4vw, 6rem); }
+
+/* ---------- Konsentrasi: dua panel selebar layar ----------
+   Saat disorot hanya fotonya yang membesar. Lebar panel tetap, supaya teks TKJ dan TJAT sama-sama diam. */
+/* container-type: satuan cqw mengikuti lebar panel tanpa scrollbar, jadi teks TKJ sejajar dengan judul bagian. */
+.jalur__panel { container-type: inline-size; display: flex; flex-direction: column; }
+.panel { position: relative; isolation: isolate; display: flex; flex: 1 1 0; min-width: 0; min-height: 560px; overflow: hidden; }
+.panel > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale .8s ease; }
+.panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--panel-warna) 0%, var(--panel-warna) 42%, transparent 88%); }
+.panel--tkj { --panel-warna: rgba(150, 18, 26, .95); }
+.panel--tjat { --panel-warna: rgba(20, 22, 27, .95); }
+.panel__isi { align-self: flex-end; width: 100%; max-width: 640px; padding: 32px var(--pad) 40px; }
+.panel__kode { color: #fff; font-size: clamp(4.5rem, 2.5rem + 7vw, 8.5rem); font-weight: 800; line-height: .9; letter-spacing: -.06em; }
+.panel h3 { margin-top: 18px; color: #fff; font-size: clamp(1.25rem, 1.05rem + .8vw, 1.625rem); font-weight: 800; line-height: 1.25; }
+.panel p { max-width: 34rem; margin-top: 10px; color: rgba(255, 255, 255, .9); }
+.panel__materi { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; padding: 0; color: #fff; font-weight: 700; list-style: none; }
+.panel a { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding-bottom: 4px; border-bottom: 2px solid #fff; color: #fff; font-weight: 700; text-decoration: none; }
+.panel a::after { content: ""; position: absolute; inset: 0; }
+.panel:is(:hover, :focus-within) > img { scale: 1.05; }
+@media (min-width: 900px) {
+  .jalur__panel { flex-direction: row; }
+  .panel { min-height: 680px; }
+  .panel__isi { max-width: none; padding: 48px var(--pad) 56px 40px; }
+  .panel--tkj .panel__isi { padding: 48px 24px 56px max(var(--pad), calc((100cqw - var(--lebar)) / 2)); }
+
+  /* Kedua panel berbagi baris yang sama (subgrid): kode, nama, uraian, materi, dan tautan selalu sejajar,
+     walaupun panjang teksnya berbeda. Tanpa dukungan subgrid, isi tetap rata bawah seperti biasa. */
+  @supports (grid-template-rows: subgrid) {
+    .jalur__panel { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr repeat(5, auto); min-height: 680px; }
+    .panel { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
+    .panel__isi { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; align-self: stretch; }
+    .panel__isi > * { align-self: start; justify-self: start; }
+  }
+}
+
+/* ---------- Keunggulan: foto menempel di kiri, enam poin berbaris di kanan ---------- */
+.alasan { display: grid; gap: 40px; }
+.alasan__foto img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 28px; }
+.alasan__daftar { margin: 0; padding: 0; list-style: none; }
+.alasan__daftar li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 22px; align-items: center; padding: 26px 0; border-top: 1px solid var(--garis); }
+.alasan__daftar li:last-child { border-bottom: 1px solid var(--garis); }
+.alasan__daftar .ubin { --ubin: 60px; box-shadow: none; }
+.alasan__daftar h3 { font-size: clamp(1.2rem, 1rem + .8vw, 1.625rem); font-weight: 800; line-height: 1.25; letter-spacing: -.015em; }
+.alasan__daftar p { margin-top: 4px; }
+.alasan h2 { margin: 0 0 32px; }
+@media (min-width: 900px) {
+  .alasan { grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+  .alasan__foto { position: sticky; top: 98px; }
+  .alasan__foto img { aspect-ratio: 4 / 5; }
+}
+
+/* ---------- Galeri: pita foto yang digeser ke samping, rasio foto asli ---------- */
+.pita { padding-block: clamp(4rem, 2.75rem + 4vw, 6rem); background: var(--merah-muda); }
+.pita__kepala { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
+
+.pita__jalur { display: flex; gap: 18px; margin: 0; padding: 4px max(var(--pad), calc((100% - var(--lebar)) / 2)) 22px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--pad), calc((100% - var(--lebar)) / 2)); scrollbar-color: var(--merah) transparent; scrollbar-width: thin; list-style: none; }
+.pita__jalur li { flex: none; scroll-snap-align: start; }
+.pita__jalur img { width: auto; height: clamp(240px, 42vw, 440px); max-width: none; border-radius: 22px; }
+.pita__jalur span { display: block; margin-top: 12px; color: var(--tinta); font-weight: 700; }
+
+/* ---------- Berita: satu berita utama, sisanya berbaris ---------- */
+.kabar { display: grid; gap: 40px; }
+.kabar a { color: inherit; text-decoration: none; }
+.kabar h3 { font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.kabar article { position: relative; }
+.kabar article a::after { content: ""; position: absolute; inset: 0; }
+.kabar article:hover h3 { color: var(--merah-tua); }
+.kabar__meta { color: var(--teks-redup); font-size: .9375rem; font-weight: 600; }
+.kabar__meta b { margin-right: 12px; color: var(--merah-tua); }
+.kabar img { width: 100%; object-fit: cover; border-radius: 22px; }
+.kabar__utama img { height: auto; aspect-ratio: 16 / 10; margin-bottom: 22px; }
+.kabar__utama h3 { margin-top: 8px; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem); }
+.kabar__utama p:last-child { margin-top: 10px; font-size: 1.0625rem; }
+.kabar__lain { display: grid; gap: 36px; align-content: start; }
+.kabar__lain article { display: grid; grid-template-columns: 46% minmax(0, 1fr); gap: 24px; align-items: center; }
+.kabar__lain img { height: auto; aspect-ratio: 4 / 3; border-radius: 16px; }
+.kabar__lain h3 { margin-top: 6px; font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.3; }
+@media (min-width: 900px) { .kabar { grid-template-columns: 7fr 5fr; gap: 64px; } }
+
+@media (prefers-reduced-motion: reduce) { .panel:is(:hover, :focus-within) > img { scale: none; } }

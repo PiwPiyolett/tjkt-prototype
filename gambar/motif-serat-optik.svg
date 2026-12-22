@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="pudar" cx="600" cy="0" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
+    </radialGradient>
+    <mask id="m"><rect width="600" height="600" fill="url(#pudar)"/></mask>
+  </defs>
+  <g mask="url(#m)">
+    <circle cx="548" cy="54" r="16" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="548" cy="54" r="6" fill="#000"/>
+    <path d="M544.87 71.73Q562.74 295.22 466.39 516.86" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="466.39" cy="516.86" r="5" fill="#000"/>
+    <circle cx="466.39" cy="516.86" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M541.26 70.69Q508.46 318.44 353.2 536.14" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+    <circle cx="353.2" cy="536.14" r="5" fill="#000"/>
+    <path d="M537.93 68.92Q475.96 246.65 324.32 385.62" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <circle cx="324.32" cy="385.62" r="5" fill="#000"/>
+    <path d="M535.05 66.5Q409.84 270.82 188.33 401.33" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="188.33" cy="401.33" r="5" fill="#000"/>
+    <circle cx="188.33" cy="401.33" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M532.9 63.8Q424.11 184.54 254.47 244.62" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+    <circle cx="254.47" cy="244.62" r="5" fill="#000"/>
+    <path d="M531.31 60.74Q351.24 194.33 112.22 230.07" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <circle cx="112.22" cy="230.07" r="5" fill="#000"/>
+    <path d="M530.39 57.74Q408.76 120.4 254.56 116.37" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <circle cx="254.56" cy="116.37" r="5" fill="#000"/>
+    <circle cx="254.56" cy="116.37" r="11" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <path d="M530.04 55.26Q302.79 131.29 49.22 88.88" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="3 12"/>
+    <circle cx="49.22" cy="88.88" r="5" fill="#000"/>
+    <path d="M532.41 63Q465.94 131.86 357.47 164" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+    <circle cx="357.47" cy="164" r="5" fill="#000"/>
+  </g>
+</svg>
